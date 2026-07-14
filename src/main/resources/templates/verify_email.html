@@ -1,0 +1,216 @@
+<!-- src/main/resources/templates/verify_email.html -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificar Correo - GAMS Store</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" th:href="@{/estilos/login.css}">
+    <link rel="stylesheet" th:href="@{/estilos/navbar.css}">
+    <link rel="stylesheet" th:href="@{/estilos/footer.css}">
+    
+    <style>
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .step .number {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        .step .number.active {
+            background: #0d6efd;
+            color: white;
+        }
+        .step .number.completed {
+            background: #28a745;
+            color: white;
+        }
+        .step .number.inactive {
+            background: #e9ecef;
+            color: #6c757d;
+        }
+        .step .line {
+            width: 50px;
+            height: 2px;
+            background: #dee2e6;
+            margin: 0 10px;
+        }
+        .step .line.completed {
+            background: #28a745;
+        }
+        .icon-container {
+            font-size: 3rem;
+            color: #0d6efd;
+            margin-bottom: 15px;
+        }
+        .correo-parcial {
+            background-color: #f8f9fa;
+            border: 2px dashed #0d6efd;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #0d6efd;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+        .correo-parcial .icon {
+            display: block;
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        .info-box {
+            background-color: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 8px;
+            padding: 12px 15px;
+            margin: 15px 0;
+            font-size: 0.9rem;
+        }
+        .info-box i {
+            color: #ffc107;
+        }
+    </style>
+</head>
+<body>
+    <header th:replace="~{fragments/layout :: navbar}"></header>
+    
+    <main>
+        <div class="container" id="container">
+            <div class="form-container">
+                <!-- Indicador de pasos -->
+                <div class="step-indicator">
+                    <div class="step">
+                        <span class="number completed">✓</span>
+                        <span style="font-size: 0.85rem; color: #28a745;">Correo</span>
+                    </div>
+                    <div class="line completed"></div>
+                    <div class="step">
+                        <span class="number active">2</span>
+                        <span style="font-size: 0.85rem; color: #0d6efd;">Verificar</span>
+                    </div>
+                    <div class="line"></div>
+                    <div class="step">
+                        <span class="number inactive">3</span>
+                        <span style="font-size: 0.85rem; color: #6c757d;">Nueva clave</span>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <div class="icon-container">
+                        <i class="bi bi-shield-check"></i>
+                    </div>
+                    <h2>Verifica tu identidad</h2>
+                    <p class="text-muted" style="font-size: 0.95rem;">
+                        Para confirmar que eres el propietario de esta cuenta, 
+                        escribe tu correo electrónico completo.
+                    </p>
+                </div>
+                
+                <!-- Mensajes -->
+                <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <i class="bi bi-exclamation-circle"></i>
+                    <span th:text="${errorMessage}"></span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+
+                <!-- Correo Parcial -->
+                <div class="correo-parcial">
+                    <span class="icon"><i class="bi bi-person-circle"></i></span>
+                    <span th:text="${correoParcial}"></span>
+                    <small style="display: block; font-size: 0.75rem; font-weight: normal; color: #6c757d; margin-top: 5px;">
+                        🔒 Solo mostramos parte de tu correo por seguridad
+                    </small>
+                </div>
+
+                <!-- Formulario Paso 2 -->
+                <form method="post" th:action="@{/verify-email}">
+                    <input type="hidden" name="token" th:value="${token}" />
+                    
+                    <div class="form-group">
+                        <label for="emailCompleto">
+                            <i class="bi bi-envelope"></i> Escribe tu correo completo:
+                        </label>
+                        <input type="email" id="emailCompleto" name="emailCompleto" 
+                               placeholder="ejemplo@correo.com" 
+                               required 
+                               class="form-control"
+                               style="padding: 12px; border-radius: 8px; text-transform: lowercase;" />
+                        <small class="text-muted" style="display: block; margin-top: 5px;">
+                            <i class="bi bi-pencil"></i> 
+                            Escribe exactamente el correo que ves arriba
+                        </small>
+                    </div>
+
+                    <div class="info-box">
+                        <i class="bi bi-info-circle"></i>
+                        <strong>¿Por qué hacemos esto?</strong>
+                        <p class="mb-0" style="font-size: 0.85rem; margin-top: 5px;">
+                            Esta verificación asegura que solo tú puedas recuperar tu cuenta. 
+                            Si no reconoces el correo, no continúes con el proceso.
+                        </p>
+                    </div>
+
+                    <button type="submit" class="mt-3" style="width: 100%;" id="submitBtn">
+                        <i class="bi bi-check-circle"></i> Verificar y enviar enlace
+                    </button>
+                </form>
+
+                <div class="mt-3 text-center">
+                    <a th:href="@{/forgot-password}" class="btn-link">
+                        <i class="bi bi-arrow-left"></i> ¿Correo incorrecto? Volver
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const emailInput = document.getElementById('emailCompleto');
+            const submitBtn = document.getElementById('submitBtn');
+            const correoParcial = document.querySelector('.correo-parcial span:not(.icon)');
+            
+            if (correoParcial) {
+                const correoText = correoParcial.textContent.trim();
+                
+                // Extraer la primera parte del correo para sugerencia
+                const partes = correoText.split('@');
+                if (partes.length === 2) {
+                    const nombre = partes[0];
+                    // Sugerencia: mostrar la primera letra del nombre
+                    if (nombre.length > 0) {
+                        const sugerencia = nombre.charAt(0);
+                        // No hacer autocompletado automático, solo mostrar ayuda
+                        emailInput.placeholder = `ej. ${sugerencia}***@****.com`;
+                    }
+                }
+            }
+
+            // Convertir a minúsculas automáticamente
+            emailInput.addEventListener('input', function() {
+                this.value = this.value.toLowerCase();
+            });
+        });
+    </script>
+</body>
+</html>

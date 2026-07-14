@@ -1,0 +1,231 @@
+<!-- src/main/resources/templates/admin.html -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"/>
+    <title>Gams Store - Administración</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+    <link rel="stylesheet" th:href="@{/estilos/navbar.css}"/>
+    <link rel="stylesheet" th:href="@{/estilos/footer.css}"/>
+    <style>
+        body { padding-top: 20px; background-color: #f8f9fa; }
+        .panel-heading { font-weight: bold; background-color: #f5f5f5; border-bottom: 1px solid #ddd; padding: 12px 15px; }
+        .panel-footer { padding: 12px 15px; background-color: #f5f5f5; border-top: 1px solid #ddd; }
+        .btn-block { margin-top: 10px; }
+        .action-buttons .btn { margin-right: 5px; }
+        .admin-welcome { font-size: 1.3em; font-weight: 600; color: #337ab7; }
+        .table th, .table td { vertical-align: middle !important; }
+        .img-thumb { width: 60px; height: 60px; object-fit: cover; border-radius: 8px; }
+        .card-shadow { box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+        .admin-header { background: linear-gradient(135deg, #1a1a2e, #16213e); color: white; padding: 30px 0; border-radius: 12px; margin-bottom: 30px; }
+        .panel-heading i { margin-right: 8px; }
+    </style>
+</head>
+<body>
+    <header th:replace="~{fragments/layout :: navbar}"></header>
+
+    <main class="container my-4">
+        <!-- Header -->
+        <div class="admin-header text-center">
+            <h1><i class="bi bi-shield-lock"></i> Panel de Administración</h1>
+            <p class="mb-0">Bienvenido, <strong th:text="${adminName}">Administrador</strong>!</p>
+        </div>
+
+        <!-- Mensajes -->
+        <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="bi bi-check-circle"></i> <span th:text="${successMessage}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-circle"></i> <span th:text="${errorMessage}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- GESTIÓN DE PRODUCTOS -->
+        <!-- ============================================================ -->
+        <div class="panel panel-default card-shadow mb-4">
+            <div class="panel-heading">
+                <i class="bi bi-box"></i> Gestión de Productos
+                <span class="badge bg-primary float-end" th:text="${#lists.size(productos)} + ' productos'"></span>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Imagen</th>
+                            <th>Nombre</th>
+                            <th>Precio</th>
+                            <th>Stock</th>
+                            <th>Categoría</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="producto : ${productos}">
+                            <td th:text="${producto.id}"></td>
+                           <td>
+    <img th:src="@{${producto.rutaImagen} ?: '/img/0001.png'}" 
+         alt="Imagen" 
+         class="img-thumb"
+         onerror="this.src='/img/0001.png'; this.onerror=null;"/>
+</td>
+                            <td th:text="${producto.nombre}"></td>
+                            <td th:text="'S/ ' + ${#numbers.formatDecimal(producto.precio, 1, 2)}"></td>
+                            <td th:text="${producto.stock}"></td>
+                            <td th:text="${producto.categoria != null ? producto.categoria.nombre : 'Sin categoría'}"></td>
+                            <td>
+                                <span th:if="${producto.activo}" class="badge bg-success">Activo</span>
+                                <span th:unless="${producto.activo}" class="badge bg-secondary">Inactivo</span>
+                            </td>
+                            <td class="action-buttons">
+                                <a th:href="@{/admin/producto/editar/{id}(id=${producto.id})}" 
+                                   class="btn btn-outline-primary btn-sm">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <a th:href="@{/admin/producto/eliminar/{id}(id=${producto.id})}" 
+                                   class="btn btn-outline-danger btn-sm" 
+                                   onclick="return confirm('¿Seguro que deseas eliminar este producto?')">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(productos)}">
+                            <td colspan="8" class="text-center py-4">
+                                <i class="bi bi-inbox display-4 d-block text-muted"></i>
+                                <p class="text-muted">No hay productos registrados</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="panel-footer">
+                <a href="/admin/producto/nuevo" class="btn btn-primary">
+                    <i class="bi bi-plus-circle"></i> Agregar Nuevo Producto
+                </a>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- GESTIÓN DE CATEGORÍAS -->
+        <!-- ============================================================ -->
+        <div class="panel panel-default card-shadow mb-4">
+            <div class="panel-heading">
+                <i class="bi bi-tags"></i> Gestión de Categorías
+                <span class="badge bg-primary float-end" th:text="${#lists.size(categorias)} + ' categorías'"></span>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Descripción</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="categoria : ${categorias}">
+                            <td th:text="${categoria.id}"></td>
+                            <td th:text="${categoria.nombre}"></td>
+                            <td th:text="${categoria.descripcion}"></td>
+                            <td class="action-buttons">
+                                <a th:href="@{/admin/categoria/editar/{id}(id=${categoria.id})}" 
+                                   class="btn btn-outline-primary btn-sm">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <a th:href="@{/admin/categoria/eliminar/{id}(id=${categoria.id})}" 
+                                   class="btn btn-outline-danger btn-sm" 
+                                   onclick="return confirm('¿Seguro que deseas eliminar esta categoría?')">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(categorias)}">
+                            <td colspan="4" class="text-center py-4">
+                                <i class="bi bi-tags display-4 d-block text-muted"></i>
+                                <p class="text-muted">No hay categorías registradas</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="panel-footer">
+                <a href="/admin/categoria/nuevo" class="btn btn-primary">
+                    <i class="bi bi-plus-circle"></i> Agregar Nueva Categoría
+                </a>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- GESTIÓN DE PEDIDOS -->
+        <!-- ============================================================ -->
+        <div class="panel panel-default card-shadow mb-4">
+            <div class="panel-heading">
+                <i class="bi bi-box-seam"></i> Gestión de Pedidos
+                <span class="badge bg-primary float-end" th:text="${#lists.size(pedidos)} + ' pedidos'"></span>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Usuario</th>
+                            <th>Fecha</th>
+                            <th>Total</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="pedido : ${pedidos}">
+                            <td th:text="${pedido.id}"></td>
+                            <td th:text="${pedido.usuario != null ? pedido.usuario.nombre + ' ' + pedido.usuario.apellido : 'N/A'}"></td>
+                            <td th:text="${#temporals.format(pedido.fechaPedido, 'dd/MM/yyyy HH:mm')}"></td>
+                            <td th:text="'S/ ' + ${#numbers.formatDecimal(pedido.total, 1, 2)}"></td>
+                            <td>
+                                <span class="badge" 
+                                      th:class="${pedido.estado} == 'PENDIENTE' ? 'badge bg-warning' :
+                                                ${pedido.estado} == 'PROCESANDO' ? 'badge bg-info' :
+                                                ${pedido.estado} == 'ENVIADO' ? 'badge bg-primary' :
+                                                ${pedido.estado} == 'ENTREGADO' ? 'badge bg-success' :
+                                                'badge bg-danger'"
+                                      th:text="${pedido.estado}"></span>
+                            </td>
+                            <td class="action-buttons">
+                                <a th:href="@{/pedido/detalle/{id}(id=${pedido.id})}" 
+                                   class="btn btn-outline-info btn-sm">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(pedidos)}">
+                            <td colspan="6" class="text-center py-4">
+                                <i class="bi bi-box-seam display-4 d-block text-muted"></i>
+                                <p class="text-muted">No hay pedidos registrados</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- CERRAR SESIÓN -->
+        <!-- ============================================================ -->
+        <div class="text-center mt-4">
+            <form th:action="@{/logout}" method="post" style="display: inline;">
+                <button type="submit" class="btn btn-danger btn-lg">
+                    <i class="bi bi-box-arrow-right"></i> Cerrar Sesión
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

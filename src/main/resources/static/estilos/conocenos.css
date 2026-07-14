@@ -1,0 +1,85 @@
+
+      body {
+        background-color: #f0f2f5; /* Un gris muy claro para el fondo */
+        font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; /* Fuente más moderna */
+      }
+
+      .about-us-section {
+        padding: 80px 0; /* Más espacio vertical */
+        background-color: #ffffff;
+        border-radius: 12px; /* Bordes más redondeados */
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1); /* Sombra más pronunciada pero suave */
+        margin-top: 30px; /* Margen superior para separarse del navbar */
+        margin-bottom: 30px;
+      }
+
+      .about-us-img {
+        max-width: 80%; /* Un poco más pequeña para un mejor encuadre */
+        height: auto;
+        border-radius: 10px; /* Ligeramente más redondeada */
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15); /* Sombra más definida para la imagen */
+        display: block;
+        margin: 0 auto 40px auto; /* Más margen inferior */
+      }
+
+      .about-us-title {
+        font-size: 3rem; /* Título más grande */
+        font-weight: 800; /* Más audaz */
+        color: #2c3e50; /* Color oscuro para mayor contraste */
+        margin-bottom: 45px; /* Más espacio debajo del título */
+        text-align: center;
+        position: relative; /* Para la línea decorativa */
+        padding-bottom: 15px;
+      }
+
+      .about-us-title::after { /* Línea decorativa debajo del título */
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px; /* Ancho de la línea */
+        height: 4px;
+        background-color: #007bff; /* Color primario de Bootstrap */
+        border-radius: 2px;
+      }
+
+      .about-us-text {
+        font-size: 1.15rem; /* Texto un poco más grande */
+        line-height: 1.9; /* Mayor interlineado para mejor lectura */
+        color: #4a4a4a; /* Gris más oscuro para el texto */
+        text-align: justify;
+        margin-bottom: 20px;
+      }
+
+      .about-us-text strong {
+        color: #0056b3; /* Un azul más oscuro para el énfasis */
+        font-weight: 700;
+      }
+
+      .mission-vision-section {
+        margin-top: 50px; /* Más espacio arriba */
+        text-align: center;
+        border-top: 1px solid #eee; /* Separador sutil */
+        padding-top: 40px;
+      }
+
+      .mission-vision-section h3 {
+        color: #007bff;
+        margin-bottom: 15px;
+        font-weight: 700; /* Más audaz */
+        font-size: 1.8rem;
+      }
+
+      .mission-vision-section p {
+        color: #6a6a6a; /* Gris un poco más claro para estos párrafos */
+        margin-bottom: 25px;
+        font-size: 1.05rem;
+      }
+
+      .text-center.mt-4 { /* Ajuste para el párrafo final */
+        margin-top: 50px !important;
+        font-style: italic; /* Texto final en cursiva */
+        color: #777;
+      }
+   

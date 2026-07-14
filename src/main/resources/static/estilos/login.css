@@ -1,0 +1,225 @@
+/* estilos/login.css */
+
+/* Reset básico para el main, aunque 'body' ya establece 'min-height: 100vh;' */
+main {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    flex-grow: 1; /* Asegura que 'main' ocupe el espacio disponible */
+    display: flex; /* Permite el centrado del contenido dentro de 'main' */
+    justify-content: center;
+    align-items: center;
+    /* Los estilos de fondo y altura para el cuerpo completo del main están en 'body main' */
+}
+
+/* Estilos para el cuerpo completo y el contenedor principal del formulario */
+body {
+    font-family: 'Poppins', sans-serif; /* Mantenemos Poppins como fuente principal */
+    background-color: #f0f2f5; /* Color de fondo general */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Asegura que el body ocupe toda la altura de la ventana */
+}
+
+body main {
+    background: linear-gradient(135deg, #f3d8bd, #777272); /* Fondo degradado vibrante */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh; /* El main ocupa el 100% de la altura de la ventana */
+    font-family: "Segoe UI", sans-serif; /* Fuente específica para el contenido del main */
+    padding: 20px; /* Pequeño padding para evitar que el contenedor toque los bordes en pantallas pequeñas */
+    box-sizing: border-box; /* Incluir padding en el tamaño total */
+}
+
+/* Contenedor principal del formulario */
+main .container {
+    width: 900px;
+    max-width: 100%; /* Asegura que no se desborde en pantallas pequeñas */
+    background: white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border-radius: 15px;
+    display: flex;
+    overflow: hidden;
+    /* En un login simple, no habrá "parte derecha", así que esto se centrará bien */
+}
+
+/* Contenedor del formulario dentro del layout */
+main .form-container {
+    flex: 1; /* Ocupa todo el espacio disponible en el container */
+    padding: 2.5rem; /* Aumentado el padding para más espacio interior */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: #fdfdfd; /* Un blanco muy suave */
+}
+
+/* Título "Iniciar Sesión" */
+main h2 {
+    font-size: 2.2em; /* Tamaño más grande para el título */
+    color: #333;
+    text-align: center;
+    margin-bottom: 2rem; /* Más espacio debajo del título */
+    font-weight: 700; /* Negrita */
+}
+
+/* Estilos para el formulario en general */
+main form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem; /* Aumentado el espacio entre elementos del formulario */
+}
+
+/* Contenedor de cada grupo de formulario (label + input) */
+.form-group {
+    margin-bottom: 0; /* Ya manejamos el espaciado con 'gap' en el form */
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem; /* Espacio entre label y input */
+    font-weight: 600;
+    color: #555;
+    font-size: 0.95em;
+}
+
+/* Estilos para todos los campos de entrada */
+main input {
+    padding: 0.9rem; /* Un poco más de padding */
+    border: 1px solid #ced4da;
+    border-radius: 8px; /* Bordes más redondeados */
+    font-size: 1rem;
+    box-sizing: border-box; /* Asegura que el padding no aumente el tamaño total */
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    width: 100%; /* Asegura que ocupe todo el ancho disponible */
+}
+
+main input:focus {
+    border-color: #007bff; /* Borde azul al enfocar */
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25); /* Sombra suave al enfocar */
+    outline: none; /* Elimina el contorno predeterminado del navegador */
+}
+
+/* Estilos para el botón de Ingresar */
+main button[type='submit'] { /* Más específico para el botón de submit */
+    padding: 1rem; /* Un poco más de padding */
+    background-color: #28a745; /* Verde Bootstrap primary */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1em; /* Fuente ligeramente más grande */
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+    margin-top: 1rem; /* Espacio superior */
+    font-weight: 600;
+    width: 100%; /* Asegura que ocupe todo el ancho */
+}
+
+main button[type='submit']:hover {
+    background-color: #218838; /* Verde más oscuro al pasar el ratón */
+    transform: translateY(-2px); /* Efecto de elevación sutil */
+}
+
+/* Estilos para el botón "Ir a inicio" */
+.btn-secondary { /* Utiliza la clase de Bootstrap pero personaliza */
+    background-color: #6c757d; /* Color gris */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    margin-top: 1rem; /* Margen superior */
+    padding: 1rem;
+    font-weight: 600;
+    width: 100%; /* Ocupa todo el ancho */
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268; /* Gris más oscuro */
+    transform: translateY(-2px);
+}
+
+/* Estilos para los iconos de redes sociales */
+main .social-login {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem; /* Espacio entre los iconos */
+    margin-top: 2rem; /* Más espacio arriba */
+    margin-bottom: 1rem; /* Espacio debajo */
+}
+
+main .social-login i {
+    font-size: 2em; /* Iconos más grandes */
+    color: #333;
+    cursor: pointer;
+    transition: color 0.3s, transform 0.2s;
+}
+
+main .social-login i:hover {
+    color: #007bff; /* Color azul al pasar el ratón */
+    transform: translateY(-3px); /* Efecto de elevación para los iconos */
+}
+
+/* Estilos para el enlace de registro */
+.mt-3.text-center { /* Usamos esta clase para el div del enlace de registro */
+    margin-top: 1.5rem !important; /* Asegura el margen superior */
+    font-size: 0.95em;
+    color: #6c757d;
+}
+
+.btn-link { /* Clase para el enlace de "Regístrate" */
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease, text-decoration 0.3s ease;
+}
+
+.btn-link:hover {
+    color: #0056b3;
+    text-decoration: underline;
+}
+
+/* Estilos para los mensajes de alerta de Spring Security (mantenidos con un estilo limpio) */
+.alert {
+    padding: 1rem 1.25rem;
+    margin-top: 1rem; /* Margen superior para separarlos del botón */
+    border: 1px solid transparent;
+    border-radius: 0.25rem;
+    text-align: center;
+    font-size: 0.9em;
+}
+
+.alert-danger {
+    color: #842029;
+    background-color: #f8d7da;
+    border-color: #f5c2c7;
+}
+
+.alert-success {
+    color: #0f5132;
+    background-color: #d1e7dd;
+    border-color: #badbcc;
+}
+
+/* MEDIA QUERIES para responsividad */
+@media (max-width: 768px) {
+    main .container {
+        flex-direction: column; /* Apila los elementos en pantallas pequeñas */
+        width: 95%; /* Ocupa más ancho */
+        margin: 20px auto; /* Centra y añade margen vertical */
+    }
+
+    main .form-container {
+        padding: 1.5rem; /* Reduce el padding en móviles */
+    }
+
+    main h2 {
+        font-size: 1.8em; /* Ajusta el tamaño del título */
+        margin-bottom: 1.5rem;
+    }
+
+    main form {
+        gap: 0.6rem; /* Reduce el espacio entre campos */
+    }
+}

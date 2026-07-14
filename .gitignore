@@ -1,0 +1,110 @@
+# ============================================================
+# .gitignore - GAMS Store (Spring Boot)
+# ============================================================
+
+### Maven ###
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+### Spring Boot ###
+*.log
+*.log.*
+logs/
+application.properties.bak
+application.yml.bak
+*.tmp
+*.swp
+*.swo
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+.idea_modules/
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+*.code-workspace
+
+### Eclipse ###
+.classpath
+.project
+.settings/
+bin/
+*.launch
+
+### Sistema Operativo ###
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+*.tmp
+
+### Base de Datos ###
+*.db
+*.h2.db
+*.lck
+*.sqlite
+*.sqlite3
+
+### Archivos de Backup ###
+*.bak
+*.old
+*.orig
+*~
+*.backup
+
+### Logs ###
+*.log
+logs/
+*.log.gz
+
+### Otros ###
+*.zip
+*.tar.gz
+*.rar
+*.7z
+*.jar
+*.war
+*.ear
+
+### HELP ###
+HELP.md
+
+### Maven Wrapper ###
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
